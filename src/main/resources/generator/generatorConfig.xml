@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE generatorConfiguration
+        PUBLIC "-//mybatis.org//DTD MyBatis Generator Configuration 1.0//EN"
+        "http://mybatis.org/dtd/mybatis-generator-config_1_0.dtd">
+
+<generatorConfiguration>
+    <!-- 引入配置文件 -->
+
+    <!-- 一个数据库一个context -->
+    <context id="Oracle" targetRuntime="MyBatis3Simple" defaultModelType="flat">
+        <property name="beginningDelimiter" value="`"/>
+        <property name="endingDelimiter" value="`"/>
+        <!-- 生成的pojo，将implements Serializable -->
+
+        <plugin type="org.mybatis.generator.plugins.SerializablePlugin"></plugin>
+        <!-- 简化实体类 启用lombok@Data注解 -->
+        <plugin type="com.github.dongfg.plugin.LombokPlugin">
+            <property name="hasLombok" value="true"/>
+        </plugin>
+
+        <!-- 生成的mapper默认实现指定接口
+        <plugin type="tk.mybatis.mapper.generator.MapperPlugin">
+            <property name="mappers" value="com.ims.beauty.dao.mapper.BaseMapper"/>
+        </plugin>
+        -->
+        <!-- 注释 -->
+        <commentGenerator>
+            <property name="addRemarkComments" value="true"/>
+            <property name="suppressAllComments" value="false"/><!-- 是否取消注释 -->
+            <property name="suppressDate" value="true"/> <!-- 是否生成注释代时间戳-->
+            <property name="javaFileEncoding" value="UTF-8"/>
+        </commentGenerator>
+        <jdbcConnection driverClass="com.mysql.cj.jdbc.Driver"
+                        connectionURL="jdbc:mysql://192.168.100.50:3306/beauty?characterEncoding=utf8"
+                        userId="beauty_ppe"
+                        password="tJ9RKyjLw+uceXLZ4K31">
+            <property name="remarksReporting" value="true"/>
+            <!--获取表结构是从mysql的schema中获取的，并不是直接或取得table结构。如果多个库中存在多个重名的表那就回出现错乱。设置true可解决此问题-->
+            <property name="nullCatalogMeansCurrent" value="true"/>
+        </jdbcConnection>
+
+        <!-- 生成model模型，对应的包路径，以及文件存放路径(targetProject)，targetProject可以指定具体的路径,如./src/main/java，
+        也可以使用“MAVEN”来自动生成，这样生成的代码会在target/generatord-source目录下 -->
+        <javaModelGenerator targetPackage="com.ims.beauty.dao.entity" targetProject="src/main/java"/>
+
+        <!--对应的mapper.xml文件-->
+        <sqlMapGenerator targetPackage="mappers" targetProject="src/main/resources/"/>
+
+        <!-- &lt;!&ndash;对应的Mapper接口类文件&ndash;&gt; -->
+        <javaClientGenerator targetPackage="com.ims.beauty.dao.mapper" targetProject="src/main/java"
+                             type="XMLMAPPER"/>
+        <!--列出要生成代码的所有表，这里配置的是不生成Example文件 -->
+
+        <!--<table tableName="skin_analyze" domainObjectName="SkinAnalyze"/> -->
+        <!--        <table tableName="account" domainObjectName="Account"/>-->
+        <!--        <table tableName="doctor" domainObjectName="Doctor"/>-->
+        <!--        <table tableName="organization" domainObjectName="Organization"/>-->
+        <!--        <table tableName="video_consult_record" domainObjectName="VideoConsultRecord"/>-->
+        <!-- <table tableName="sys_config" domainObjectName="SysConfig"/>-->
+
+<!--        <table tableName="goods_category" domainObjectName="GoodsCategory"/>
+        <table tableName="goods" domainObjectName="Goods"/>
+        <table tableName="goods_stock" domainObjectName="GoodsStock"/>
+        <table tableName="order_info" domainObjectName="OrderInfo"/>
+        <table tableName="order_item" domainObjectName="OrderItem"/>
+        <table tableName="order_refund" domainObjectName="OrderRefund"/>
+        <table tableName="user_address" domainObjectName="UserAddress"/>
+        <table tableName="label" domainObjectName="Label"/>
+        <table tableName="label_goods" domainObjectName="LabelGoods"/>-->
+        <!-- <table tableName="ai_ask_log" domainObjectName="AiAskLog"/>-->
+
+        <!--         <table tableName="doctor_schedule" domainObjectName="DoctorSchedule"/>-->
+<!--         <table tableName="doctor_schedule_no_source" domainObjectName="DoctorScheduleNoSource"/>-->
+<!--         <table tableName="appointment" domainObjectName="Appointment"/>-->
+<!--         <table tableName="patient_doctor_follow" domainObjectName="PatientDoctorFollow"/>-->
+
+<!--         <table tableName="sys_idnum" domainObjectName="SysIdNum"/>-->
+
+        <table tableName="goods" domainObjectName="Goods" />
+        <!--执行命令 mvn -Dmybatis.generator.overwrite=true mybatis-generator:generate -->
+
+
+    </context>
+</generatorConfiguration>
