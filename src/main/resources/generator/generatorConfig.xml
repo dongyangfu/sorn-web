@@ -31,9 +31,9 @@
             <property name="javaFileEncoding" value="UTF-8"/>
         </commentGenerator>
         <jdbcConnection driverClass="com.mysql.cj.jdbc.Driver"
-                        connectionURL="jdbc:mysql://192.168.100.50:3306/beauty?characterEncoding=utf8"
-                        userId="beauty_ppe"
-                        password="tJ9RKyjLw+uceXLZ4K31">
+                        connectionURL="jdbc:mysql://101.43.190.153:3306/scumbag_ppe?characterEncoding=utf8"
+                        userId="root"
+                        password="Fu138139..">
             <property name="remarksReporting" value="true"/>
             <!--获取表结构是从mysql的schema中获取的，并不是直接或取得table结构。如果多个库中存在多个重名的表那就回出现错乱。设置true可解决此问题-->
             <property name="nullCatalogMeansCurrent" value="true"/>
@@ -41,13 +41,13 @@
 
         <!-- 生成model模型，对应的包路径，以及文件存放路径(targetProject)，targetProject可以指定具体的路径,如./src/main/java，
         也可以使用“MAVEN”来自动生成，这样生成的代码会在target/generatord-source目录下 -->
-        <javaModelGenerator targetPackage="com.ims.beauty.dao.entity" targetProject="src/main/java"/>
+        <javaModelGenerator targetPackage="com.lvdouwanzi.dao.entity" targetProject="src/main/java"/>
 
         <!--对应的mapper.xml文件-->
         <sqlMapGenerator targetPackage="mappers" targetProject="src/main/resources/"/>
 
         <!-- &lt;!&ndash;对应的Mapper接口类文件&ndash;&gt; -->
-        <javaClientGenerator targetPackage="com.ims.beauty.dao.mapper" targetProject="src/main/java"
+        <javaClientGenerator targetPackage="com.lvdouwanzi.dao.mapper" targetProject="src/main/java"
                              type="XMLMAPPER"/>
         <!--列出要生成代码的所有表，这里配置的是不生成Example文件 -->
 
@@ -58,25 +58,12 @@
         <!--        <table tableName="video_consult_record" domainObjectName="VideoConsultRecord"/>-->
         <!-- <table tableName="sys_config" domainObjectName="SysConfig"/>-->
 
-<!--        <table tableName="goods_category" domainObjectName="GoodsCategory"/>
-        <table tableName="goods" domainObjectName="Goods"/>
-        <table tableName="goods_stock" domainObjectName="GoodsStock"/>
-        <table tableName="order_info" domainObjectName="OrderInfo"/>
-        <table tableName="order_item" domainObjectName="OrderItem"/>
-        <table tableName="order_refund" domainObjectName="OrderRefund"/>
-        <table tableName="user_address" domainObjectName="UserAddress"/>
-        <table tableName="label" domainObjectName="Label"/>
-        <table tableName="label_goods" domainObjectName="LabelGoods"/>-->
-        <!-- <table tableName="ai_ask_log" domainObjectName="AiAskLog"/>-->
-
-        <!--         <table tableName="doctor_schedule" domainObjectName="DoctorSchedule"/>-->
-<!--         <table tableName="doctor_schedule_no_source" domainObjectName="DoctorScheduleNoSource"/>-->
-<!--         <table tableName="appointment" domainObjectName="Appointment"/>-->
-<!--         <table tableName="patient_doctor_follow" domainObjectName="PatientDoctorFollow"/>-->
-
-<!--         <table tableName="sys_idnum" domainObjectName="SysIdNum"/>-->
-
-        <table tableName="goods" domainObjectName="Goods" />
+        <table tableName="broadcast_info" domainObjectName="BroadcastInfo" />
+        <table tableName="comment_info" domainObjectName="CommentInfo" />
+        <table tableName="news_info" domainObjectName="NewsInfo" />
+        <table tableName="recommend_info" domainObjectName="RecommendInfo" />
+        <table tableName="sensitive_info" domainObjectName="SensitiveInfo" />
+        <table tableName="user_info" domainObjectName="UserInfo" />
         <!--执行命令 mvn -Dmybatis.generator.overwrite=true mybatis-generator:generate -->
 
 
