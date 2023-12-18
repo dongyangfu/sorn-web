@@ -1,6 +1,5 @@
 package com.lvdouwanzi.service.biz;
 
-import com.lvdouwanzi.dao.entity.UserInfo;
 import com.lvdouwanzi.pojo.req.UserReq;
 import com.lvdouwanzi.pojo.resp.UserResp;
 
