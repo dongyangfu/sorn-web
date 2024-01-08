@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/news")
@@ -28,7 +29,7 @@ public class NewsController {
     }
 
     @RequestMapping("/recommend")
-    private List<NewsResp> recommend(NewsReq req) {
+    private Map<String, Object> recommend(NewsReq req) {
         return newsService.recommend(req);
     }
 

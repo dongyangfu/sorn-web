@@ -1,6 +1,8 @@
 package com.lvdouwanzi.pojo.req;
 
-public class NewsReq {
+import com.lvdouwanzi.pojo.req.common.PageLimit;
+
+public class NewsReq extends PageLimit {
 
     private Long id;
 

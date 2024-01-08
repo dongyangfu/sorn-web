@@ -1,5 +1,7 @@
 package com.lvdouwanzi.service.biz.impl;
 
+import com.github.pagehelper.PageHelper;
+import com.github.pagehelper.PageInfo;
 import com.lvdouwanzi.dao.entity.NewsInfo;
 import com.lvdouwanzi.dao.mapper.NewsInfoMapper;
 import com.lvdouwanzi.pojo.req.NewsReq;
@@ -12,7 +14,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class NewsService implements INewsService {
@@ -32,31 +36,57 @@ public class NewsService implements INewsService {
         //
         NewsInfo newsInfo = new NewsInfo();
         BeanUtils.copyProperties(req, newsInfo);
-        newsInfo.setIsEnable((byte)0);
+        newsInfo.setIsEnable((byte) 0);
 
         newsInfoMapper.insert(newsInfo);
     }
 
     @Override
     public List<NewsResp> search(NewsReq req) {
-        return null;
+        NewsInfo newsInfo = new NewsInfo();
+        BeanUtils.copyProperties(req, newsInfo);
+
+        // 不使用分頁，返回全部数据
+        List<NewsInfo> searchNewsList = newsInfoMapper.selectByConditions(newsInfo);
+
+        return this.entityToResp(searchNewsList);
     }
 
     @Override
-    public List<NewsResp> recommend(NewsReq req) {
+    public Map<String, Object> recommend(NewsReq req) {
+        // 使用分页
+        PageHelper.startPage(req.getPageNum(), req.getPageSize());
         List<NewsInfo> newsInfoList = newsInfoMapper.selectAll();
-        List<NewsResp> respList = new ArrayList<>(newsInfoList.size());
-        for (NewsInfo newsInfo : newsInfoList) {
-            NewsResp newsResp = new NewsResp();
-            BeanUtils.copyProperties(newsInfo, newsResp);
-            respList.add(newsResp);
-        }
-        return respList;
+
+        PageInfo<NewsInfo> pageInfo = new PageInfo<>(newsInfoList);
+        List<NewsResp> ansList = this.entityToResp(newsInfoList);
+
+        Map<String, Object> resultMap = new HashMap<>(4);
+        resultMap.put("pageNum", pageInfo.getPageNum());
+        resultMap.put("pageSize", pageInfo.getPageSize());
+        resultMap.put("data", ansList);
+        return resultMap;
     }
 
     @Override
     public NewsResp detail(NewsReq req) {
         NewsInfo newsInfo = newsInfoMapper.selectByPrimaryKey(req.getId());
+
+        return this.entityToResp(newsInfo);
+    }
+
+
+    private List<NewsResp> entityToResp(List<NewsInfo> newsInfoList) {
+        List<NewsResp> respList = new ArrayList<>(newsInfoList.size());
+        for (NewsInfo newsInfo : newsInfoList) {
+            respList.add(this.entityToResp(newsInfo));
+        }
+
+        return respList;
+    }
+
+
+    private NewsResp entityToResp(NewsInfo newsInfo) {
         NewsResp newsResp = new NewsResp();
         BeanUtils.copyProperties(newsInfo, newsResp);
 
