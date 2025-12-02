@@ -12,7 +12,7 @@
     </parent>
 
     <groupId>com.lvdouwanzi</groupId>
-    <artifactId>Scumbag</artifactId>
+    <artifactId>sorn-web</artifactId>
     <version>1.0-SNAPSHOT</version>
 
     <properties>
@@ -310,7 +310,7 @@
                 <artifactId>spring-boot-maven-plugin</artifactId>
                 <version>${spring-boot.version}</version>
                 <configuration>
-                    <mainClass>com.lvdouwanzi.ScumbagApplication</mainClass>
+                    <mainClass>com.lvdouwanzi.SornWebApplication</mainClass>
                     <skip>false</skip>
                 </configuration>
                 <executions>

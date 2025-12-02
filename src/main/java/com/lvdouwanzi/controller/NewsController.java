@@ -19,22 +19,22 @@ public class NewsController {
 
 
     @RequestMapping("/publish")
-    private void publish(NewsReq req) {
+    public void publish(NewsReq req) {
         newsService.publish(req);
     }
 
     @RequestMapping("/search")
-    private List<NewsResp> search(NewsReq req) {
+    public List<NewsResp> search(NewsReq req) {
         return newsService.search(req);
     }
 
     @RequestMapping("/recommend")
-    private Map<String, Object> recommend(NewsReq req) {
+    public Map<String, Object> recommend(NewsReq req) {
         return newsService.recommend(req);
     }
 
     @RequestMapping("/detail")
-    private NewsResp detail(NewsReq req) {
+    public NewsResp detail(NewsReq req) {
         return newsService.detail(req);
     }
 }

@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.lvdouwanzi.dao.mapper.ProjectInfoMapper">
+    <resultMap id="BaseResultMap" type="com.lvdouwanzi.dao.entity.ProjectInfo">
+        <id column="id" property="id" jdbcType="BIGINT" />
+        <result column="user_id" property="userId" jdbcType="BIGINT" />
+        <result column="project_type" property="projectType" jdbcType="TINYINT" />
+        <result column="province" property="province" jdbcType="VARCHAR" />
+        <result column="city" property="city" jdbcType="VARCHAR" />
+        <result column="district" property="district" jdbcType="VARCHAR" />
+        <result column="latitude" property="latitude" jdbcType="DECIMAL" />
+        <result column="longitude" property="longitude" jdbcType="DECIMAL" />
+        <result column="category" property="category" jdbcType="VARCHAR" />
+        <result column="content" property="content" jdbcType="VARCHAR" />
+        <result column="extra" property="extra" jdbcType="VARCHAR" />
+        <result column="phone" property="phone" jdbcType="VARCHAR" />
+        <result column="image_urls" property="imageUrls" jdbcType="LONGVARCHAR" />
+        <result column="status" property="status" jdbcType="TINYINT" />
+        <result column="is_enable" property="isEnable" jdbcType="TINYINT" />
+        <result column="is_delete" property="isDelete" jdbcType="TINYINT" />
+        <result column="view_count" property="viewCount" jdbcType="INTEGER" />
+        <result column="update_time" property="updateTime" jdbcType="TIMESTAMP" />
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP" />
+    </resultMap>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+        delete from project_info
+        where id = #{id,jdbcType=BIGINT}
+    </delete>
+
+    <insert id="insert" parameterType="com.lvdouwanzi.dao.entity.ProjectInfo" useGeneratedKeys="true" keyProperty="id">
+        insert into project_info (user_id, project_type, province, city, district,
+                                  latitude, longitude, category, content, extra,
+                                  phone, image_urls, status, is_enable, is_delete,
+                                  view_count, update_time, create_time)
+        values (#{userId,jdbcType=BIGINT}, #{projectType,jdbcType=TINYINT}, #{province,jdbcType=VARCHAR},
+                #{city,jdbcType=VARCHAR}, #{district,jdbcType=VARCHAR}, #{latitude,jdbcType=DECIMAL},
+                #{longitude,jdbcType=DECIMAL}, #{category,jdbcType=VARCHAR}, #{content,jdbcType=VARCHAR},
+                #{extra,jdbcType=VARCHAR}, #{phone,jdbcType=VARCHAR}, #{imageUrls,jdbcType=LONGVARCHAR},
+                #{status,jdbcType=TINYINT}, #{isEnable,jdbcType=TINYINT}, #{isDelete,jdbcType=TINYINT},
+                #{viewCount,jdbcType=INTEGER}, #{updateTime,jdbcType=TIMESTAMP}, #{createTime,jdbcType=TIMESTAMP})
+    </insert>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Long">
+        select id, user_id, project_type, province, city, district, latitude, longitude,
+               category, content, extra, phone, image_urls, status, is_enable, is_delete,
+               view_count, update_time, create_time
+        from project_info
+        where id = #{id,jdbcType=BIGINT} and is_delete = 0
+    </select>
+
+    <select id="selectByConditions" resultMap="BaseResultMap" parameterType="com.lvdouwanzi.dao.entity.ProjectInfo">
+        select id, user_id, project_type, province, city, district, latitude, longitude,
+               category, content, extra, phone, image_urls, status, is_enable, is_delete,
+               view_count, update_time, create_time
+        from project_info
+        <where>
+            is_delete = 0
+            <if test="userId != null">
+                and user_id = #{userId,jdbcType=BIGINT}
+            </if>
+            <if test="projectType != null">
+                and project_type = #{projectType,jdbcType=TINYINT}
+            </if>
+            <if test="province != null and province != ''">
+                and province = #{province,jdbcType=VARCHAR}
+            </if>
+            <if test="city != null and city != ''">
+                and city = #{city,jdbcType=VARCHAR}
+            </if>
+            <if test="status != null">
+                and status = #{status,jdbcType=TINYINT}
+            </if>
+            <if test="isEnable != null">
+                and is_enable = #{isEnable,jdbcType=TINYINT}
+            </if>
+            <if test="content != null and content != ''">
+                and content like concat('%', #{content,jdbcType=VARCHAR}, '%')
+            </if>
+        </where>
+        order by create_time desc
+    </select>
+
+    <select id="selectByUserId" resultMap="BaseResultMap">
+        select id, user_id, project_type, province, city, district, latitude, longitude,
+               category, content, extra, phone, image_urls, status, is_enable, is_delete,
+               view_count, update_time, create_time
+        from project_info
+        where user_id = #{userId,jdbcType=BIGINT} and is_delete = 0
+        order by create_time desc
+    </select>
+
+    <select id="selectByProvinceAndType" resultMap="BaseResultMap">
+        select id, user_id, project_type, province, city, district, latitude, longitude,
+               category, content, extra, phone, image_urls, status, is_enable, is_delete,
+               view_count, update_time, create_time
+        from project_info
+        <where>
+            is_delete = 0 and is_enable = 1 and status = 1
+            <if test="province != null and province != ''">
+                and province = #{province,jdbcType=VARCHAR}
+            </if>
+            <if test="city != null and city != ''">
+                and city = #{city,jdbcType=VARCHAR}
+            </if>
+            <if test="projectType != null">
+                and project_type = #{projectType,jdbcType=TINYINT}
+            </if>
+        </where>
+        order by create_time desc
+    </select>
+
+    <select id="selectBulletsByProvince" resultMap="BaseResultMap">
+        select id, user_id, project_type, province, city, district, latitude, longitude,
+               category, content, extra, phone, image_urls, status, is_enable, is_delete,
+               view_count, update_time, create_time
+        from project_info
+        where province = #{province,jdbcType=VARCHAR}
+          and is_delete = 0 and is_enable = 1 and status = 1
+        order by create_time desc
+        limit #{limit,jdbcType=INTEGER}
+    </select>
+
+    <update id="updateByPrimaryKey" parameterType="com.lvdouwanzi.dao.entity.ProjectInfo">
+        update project_info
+        set user_id = #{userId,jdbcType=BIGINT},
+            project_type = #{projectType,jdbcType=TINYINT},
+            province = #{province,jdbcType=VARCHAR},
+            city = #{city,jdbcType=VARCHAR},
+            district = #{district,jdbcType=VARCHAR},
+            latitude = #{latitude,jdbcType=DECIMAL},
+            longitude = #{longitude,jdbcType=DECIMAL},
+            category = #{category,jdbcType=VARCHAR},
+            content = #{content,jdbcType=VARCHAR},
+            extra = #{extra,jdbcType=VARCHAR},
+            phone = #{phone,jdbcType=VARCHAR},
+            image_urls = #{imageUrls,jdbcType=LONGVARCHAR},
+            status = #{status,jdbcType=TINYINT},
+            is_enable = #{isEnable,jdbcType=TINYINT},
+            is_delete = #{isDelete,jdbcType=TINYINT},
+            view_count = #{viewCount,jdbcType=INTEGER},
+            update_time = #{updateTime,jdbcType=TIMESTAMP}
+        where id = #{id,jdbcType=BIGINT}
+    </update>
+
+    <update id="incrementViewCount">
+        update project_info
+        set view_count = view_count + 1
+        where id = #{id,jdbcType=BIGINT}
+    </update>
+</mapper>
+

@@ -75,6 +75,10 @@ public class ResponseResult<T> implements Serializable {
         return new ResponseResult<>(ResultCode.SUCCESS.getCode(), msg);
     }
 
+    public static ResponseResult<Void> successVoid(String msg) {
+        return new ResponseResult<>(ResultCode.SUCCESS.getCode(), msg, null);
+    }
+
     public static <T> ResponseResult<T> success(T data) {
         return new ResponseResult<>(ResultCode.SUCCESS, data);
     }

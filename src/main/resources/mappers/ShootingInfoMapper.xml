@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.lvdouwanzi.dao.mapper.ShootingInfoMapper">
+    <resultMap id="BaseResultMap" type="com.lvdouwanzi.dao.entity.ShootingInfo">
+        <id column="id" property="id" jdbcType="BIGINT" />
+        <result column="user_id" property="userId" jdbcType="BIGINT" />
+        <result column="project_id" property="projectId" jdbcType="BIGINT" />
+        <result column="title" property="title" jdbcType="VARCHAR" />
+        <result column="description" property="description" jdbcType="VARCHAR" />
+        <result column="image_urls" property="imageUrls" jdbcType="LONGVARCHAR" />
+        <result column="location" property="location" jdbcType="VARCHAR" />
+        <result column="latitude" property="latitude" jdbcType="DECIMAL" />
+        <result column="longitude" property="longitude" jdbcType="DECIMAL" />
+        <result column="view_count" property="viewCount" jdbcType="INTEGER" />
+        <result column="is_watermark" property="isWatermark" jdbcType="TINYINT" />
+        <result column="status" property="status" jdbcType="TINYINT" />
+        <result column="is_enable" property="isEnable" jdbcType="TINYINT" />
+        <result column="is_delete" property="isDelete" jdbcType="TINYINT" />
+        <result column="update_time" property="updateTime" jdbcType="TIMESTAMP" />
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP" />
+    </resultMap>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+        delete from shooting_info
+        where id = #{id,jdbcType=BIGINT}
+    </delete>
+
+    <insert id="insert" parameterType="com.lvdouwanzi.dao.entity.ShootingInfo" useGeneratedKeys="true" keyProperty="id">
+        insert into shooting_info (user_id, project_id, title, description, image_urls,
+                                   location, latitude, longitude, view_count, is_watermark,
+                                   status, is_enable, is_delete, update_time, create_time)
+        values (#{userId,jdbcType=BIGINT}, #{projectId,jdbcType=BIGINT}, #{title,jdbcType=VARCHAR},
+                #{description,jdbcType=VARCHAR}, #{imageUrls,jdbcType=LONGVARCHAR}, #{location,jdbcType=VARCHAR},
+                #{latitude,jdbcType=DECIMAL}, #{longitude,jdbcType=DECIMAL}, #{viewCount,jdbcType=INTEGER},
+                #{isWatermark,jdbcType=TINYINT}, #{status,jdbcType=TINYINT}, #{isEnable,jdbcType=TINYINT},
+                #{isDelete,jdbcType=TINYINT}, #{updateTime,jdbcType=TIMESTAMP}, #{createTime,jdbcType=TIMESTAMP})
+    </insert>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Long">
+        select id, user_id, project_id, title, description, image_urls, location,
+               latitude, longitude, view_count, is_watermark, status, is_enable, is_delete,
+               update_time, create_time
+        from shooting_info
+        where id = #{id,jdbcType=BIGINT} and is_delete = 0
+    </select>
+
+    <select id="selectByConditions" resultMap="BaseResultMap" parameterType="com.lvdouwanzi.dao.entity.ShootingInfo">
+        select id, user_id, project_id, title, description, image_urls, location,
+               latitude, longitude, view_count, is_watermark, status, is_enable, is_delete,
+               update_time, create_time
+        from shooting_info
+        <where>
+            is_delete = 0
+            <if test="userId != null">
+                and user_id = #{userId,jdbcType=BIGINT}
+            </if>
+            <if test="projectId != null">
+                and project_id = #{projectId,jdbcType=BIGINT}
+            </if>
+            <if test="status != null">
+                and status = #{status,jdbcType=TINYINT}
+            </if>
+            <if test="isEnable != null">
+                and is_enable = #{isEnable,jdbcType=TINYINT}
+            </if>
+        </where>
+        order by create_time desc
+    </select>
+
+    <select id="selectByUserId" resultMap="BaseResultMap">
+        select id, user_id, project_id, title, description, image_urls, location,
+               latitude, longitude, view_count, is_watermark, status, is_enable, is_delete,
+               update_time, create_time
+        from shooting_info
+        where user_id = #{userId,jdbcType=BIGINT} and is_delete = 0
+        order by create_time desc
+    </select>
+
+    <select id="selectByProjectId" resultMap="BaseResultMap">
+        select id, user_id, project_id, title, description, image_urls, location,
+               latitude, longitude, view_count, is_watermark, status, is_enable, is_delete,
+               update_time, create_time
+        from shooting_info
+        where project_id = #{projectId,jdbcType=BIGINT} and is_delete = 0
+        order by create_time desc
+    </select>
+
+    <update id="updateByPrimaryKey" parameterType="com.lvdouwanzi.dao.entity.ShootingInfo">
+        update shooting_info
+        set user_id = #{userId,jdbcType=BIGINT},
+            project_id = #{projectId,jdbcType=BIGINT},
+            title = #{title,jdbcType=VARCHAR},
+            description = #{description,jdbcType=VARCHAR},
+            image_urls = #{imageUrls,jdbcType=LONGVARCHAR},
+            location = #{location,jdbcType=VARCHAR},
+            latitude = #{latitude,jdbcType=DECIMAL},
+            longitude = #{longitude,jdbcType=DECIMAL},
+            view_count = #{viewCount,jdbcType=INTEGER},
+            is_watermark = #{isWatermark,jdbcType=TINYINT},
+            status = #{status,jdbcType=TINYINT},
+            is_enable = #{isEnable,jdbcType=TINYINT},
+            is_delete = #{isDelete,jdbcType=TINYINT},
+            update_time = #{updateTime,jdbcType=TIMESTAMP}
+        where id = #{id,jdbcType=BIGINT}
+    </update>
+
+    <update id="incrementViewCount">
+        update shooting_info
+        set view_count = view_count + 1
+        where id = #{id,jdbcType=BIGINT}
+    </update>
+</mapper>
+

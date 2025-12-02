@@ -8,7 +8,7 @@ public class TestController {
 
     @RequestMapping("/test")
     public String test(){
-        return "Welcome to scumbag program~";
+        return "Welcome to sorn-web program~";
     }
 
 }
